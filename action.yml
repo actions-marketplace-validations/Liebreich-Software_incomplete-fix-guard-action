@@ -1,5 +1,5 @@
 name: "Incomplete-Fix Guard"
-description: "Detect incomplete security fixes, removed guards, sibling coverage gaps, unsafe auth filters, accounting rounding asymmetry, and missing regression tests in pull request diffs."
+description: "Detect incomplete security fixes, removed guards, and sibling coverage gaps in PR diffs with SARIF output."
 author: "Liebreich Software"
 branding:
   icon: "shield"
