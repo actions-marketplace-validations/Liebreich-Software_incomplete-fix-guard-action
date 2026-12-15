@@ -1,0 +1,67 @@
+name: "Incomplete-Fix Guard"
+description: "Detect incomplete security fixes, removed guards, sibling coverage gaps, unsafe auth filters, accounting rounding asymmetry, and missing regression tests in pull request diffs."
+author: "Liebreich Software"
+branding:
+  icon: "shield"
+  color: "blue"
+
+inputs:
+  base-ref:
+    description: "Base git ref or SHA. Defaults to the pull request base SHA, push before-SHA, or HEAD^ fallback."
+    required: false
+    default: ""
+  head-ref:
+    description: "Head git ref or SHA. Defaults to the pull request head SHA, push after-SHA, or HEAD."
+    required: false
+    default: ""
+  fail-on:
+    description: "Severity gate that fails the step when matched: never, any, low, medium, high, or critical."
+    required: false
+    default: "high"
+  comment-pr:
+    description: "Post or update one sticky pull request comment with the guard result ('true' or 'false')."
+    required: false
+    default: "false"
+  min-score:
+    description: "Minimum passing guard score from 0-100, where guard score is 100 minus weighted incomplete-fix risk."
+    required: false
+    default: "80"
+  sarif-path:
+    description: "Path for the SARIF 2.1.0 report. Set empty to disable SARIF output."
+    required: false
+    default: "incomplete-fix-guard.sarif"
+  github-token:
+    description: "Token used when comment-pr is true. Requires pull-requests: write."
+    required: false
+    default: ${{ github.token }}
+
+outputs:
+  risk-score:
+    description: "Weighted incomplete-fix risk score from 0-100 (higher means more risk)."
+    value: ${{ steps.guard.outputs.risk_score }}
+  findings-count:
+    description: "Number of deduplicated findings."
+    value: ${{ steps.guard.outputs.findings_count }}
+  status:
+    description: "Gate status: pass or fail."
+    value: ${{ steps.guard.outputs.status }}
+  sarif-path:
+    description: "Filesystem path of the generated SARIF report."
+    value: ${{ steps.guard.outputs.sarif_path }}
+
+runs:
+  using: "composite"
+  steps:
+    - name: Analyze pull request for incomplete security fixes
+      id: guard
+      shell: bash
+      env:
+        INPUT_BASE_REF: ${{ inputs.base-ref }}
+        INPUT_HEAD_REF: ${{ inputs.head-ref }}
+        INPUT_FAIL_ON: ${{ inputs.fail-on }}
+        INPUT_COMMENT_PR: ${{ inputs.comment-pr }}
+        INPUT_MIN_SCORE: ${{ inputs.min-score }}
+        INPUT_SARIF_PATH: ${{ inputs.sarif-path }}
+        INPUT_GITHUB_TOKEN: ${{ inputs.github-token }}
+      run: |
+        python3 "${{ github.action_path }}/guard.py"
