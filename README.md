@@ -104,13 +104,16 @@ This is a deterministic heuristic regression alarm, not a proof of exploitabilit
 
 The rule families are distilled from incomplete-fix patterns validated at 95%+ triage acceptance in real enterprise vulnerability reviews in Liebreich Software's audit pipeline. The public implementation is deterministic and self-contained; it does not use AI inference, network analysis, or hidden telemetry.
 
-## Commercial operations path
+## Commercial operations path & Liebreich ecosystem
 
-The open-source action is fully usable offline. Teams that need managed continuous private-repository audits, proof-backed compliance artifacts, or EU NIS2/BFSG gates can use the existing Liebreich services:
+The open-source action is fully usable offline. Teams that need managed continuous private-repository audits, proof-backed compliance artifacts, IDE/Jira controls, or EU E-Rechnung / NIS2 / BFSG gates can use the Liebreich Software ecosystem:
 
-- Interactive proof verifier: <https://liebreichsoftware.com/verify/>
-- NIS2 evidence pack: <https://liebreichsoftware.com/pricing/?plan=nis2-199>
-- Compliance REST API Pro: <https://liebreichsoftware.com/pricing/?plan=api-pro-49>
+- **Interactive Ed25519 proof verifier:** <https://liebreichsoftware.com/verify/>
+- **Zero-Egress Atlassian Forge Apps (19 Live in Marketplace):** <https://liebreichsoftware.com/apps/> (Jira & Confluence — EU DORA, NIS2, ISO 27001, EU AI Act, DLP)
+- **JetBrains IDE Plugins (4 Live in Marketplace):** <https://liebreichsoftware.com/apps/#jetbrains-marketplace> (XRechnung/ZUGFeRD 01.01.2027, BFSG/WCAG, NIS2/DORA)
+- **Germany E-Rechnung `01.01.2027` Validator & 48h Fixpaket (€390 final, § 19 UStG):** <https://liebreichsoftware.com/tools/de/xrechnung-zugferd-pruefen/>
+- **Zero-Auth Remote MCP Server & CLI (`npm`):** [`liebreich-mcp-compliance`](https://github.com/Liebreich-Software/liebreich-mcp-compliance) · **Python SDK (`PyPI`):** [`liebreich`](https://github.com/Liebreich-Software/liebreich-python)
+- **NIS2 evidence pack (€199) & REST API Pro (€49/mo):** <https://liebreichsoftware.com/pricing/?plan=nis2-199> · <https://liebreichsoftware.com/pricing/?plan=api-pro-49>
 
 ## Development
 
