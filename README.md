@@ -110,7 +110,7 @@ The open-source action is fully usable offline. Teams that need managed continuo
 
 - **Interactive Ed25519 proof verifier:** <https://liebreichsoftware.com/verify/>
 - **Zero-Egress Atlassian Forge Apps (19 Live in Marketplace):** <https://liebreichsoftware.com/apps/> (Jira & Confluence — EU DORA, NIS2, ISO 27001, EU AI Act, DLP)
-- **JetBrains IDE Plugins (4 Live in Marketplace):** <https://liebreichsoftware.com/apps/#jetbrains-marketplace> (XRechnung/ZUGFeRD 01.01.2027, BFSG/WCAG, NIS2/DORA)
+- **JetBrains IDE Plugins (8 Live in Marketplace):** <https://liebreichsoftware.com/apps/jetbrains/> (XRechnung/ZUGFeRD 01.01.2027, BFSG/WCAG, NIS2/DORA)
 - **Germany E-Rechnung `01.01.2027` Validator & 48h Fixpaket (€390 final, § 19 UStG):** <https://liebreichsoftware.com/tools/de/xrechnung-zugferd-pruefen/>
 - **Zero-Auth Remote MCP Server & CLI (`npm`):** [`liebreich-mcp-compliance`](https://github.com/Liebreich-Software/liebreich-mcp-compliance) · **Python SDK (`PyPI`):** [`liebreich`](https://github.com/Liebreich-Software/liebreich-python)
 - **NIS2 evidence pack (€199) & REST API Pro (€49/mo):** <https://liebreichsoftware.com/pricing/?plan=nis2-199> · <https://liebreichsoftware.com/pricing/?plan=api-pro-49>
